@@ -64,7 +64,7 @@ stimuli:
 
 triggers:
   map: {exp_onset: 1, exp_end: 2, block_onset: 10, block_end: 11, goal_intro_onset: 12, offer_preview_onset: 20, choice_onset: 30, choice_top: 31, choice_middle: 32, choice_bottom: 33, choice_timeout: 34, net_update_onset: 40, goal_complete_onset: 41, good_bye_onset: 60}
-  driver: {type: serial_url, url: "loop://", baudrate: 115200, timeout: 1, prefix: [1, 225, 1, 0]}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}
 
