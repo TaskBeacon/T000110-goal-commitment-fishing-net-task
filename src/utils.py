@@ -134,8 +134,6 @@ class FishingNetController:
     def _sample_goal(self) -> tuple[float, dict[str, float]]:
         """Sample a non-trivial initial net/offer combination from cited ranges."""
 
-        last_size = float(self.net_size_min)
-        last_offers = {good: self.initial_offer_mean for good in GOODS}
         for _ in range(500):
             size = float(self._rng.randint(self.net_size_min, self.net_size_max))
             offers = {
@@ -143,10 +141,9 @@ class FishingNetController:
                 for good in GOODS
             }
             steps = math.ceil(size / max(0.1, max(offers.values())))
-            last_size, last_offers = size, offers
             if self.feasible_min_trials <= steps <= self.feasible_max_trials:
                 return size, offers
-        return last_size, last_offers
+        raise ValueError("No feasible net size and offers in 500 draws")
 
     def _start_goal(self, *, net_size_override: float | None = None) -> None:
         self.goal_index += 1
@@ -340,6 +337,8 @@ def build_offer_stimuli(
             )
         )
         offer = float(plan.offers[good])
+        if offer == 0:
+            continue
         width = min(max_width, max(2.0, abs(offer) * px_per_unit))
         direction = 1.0 if offer >= 0 else -1.0
         bar_name = "offer_positive_bar" if offer >= 0 else "offer_negative_bar"
@@ -395,6 +394,7 @@ def summarize_trials(rows: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
         "completed_nets": len(completions),
         "persistence_count": sum(row.get("choice_type") == "persistence" for row in records),
         "abandonment_count": len(abandonments),
+        "persistence_rate": (len(revisits) - len(abandonments)) / len(revisits) if revisits else None,
         "abandonment_rate": len(abandonments) / len(revisits) if revisits else None,
         "mean_abandoned_quantity": (
             sum(float(row.get("abandoned_quantity", 0.0)) for row in abandonments) / len(abandonments)

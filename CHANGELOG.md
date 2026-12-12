@@ -2,6 +2,12 @@
 
 All notable changes to `T000110-goal-commitment-fishing-net-task` are documented here.
 
+## Unreleased
+
+- Added persistence rate, synthetic profile checks and timeout regression tests.
+- Record session provenance and the common controller seed. Reject infeasible schedules.
+- Keep negative bars clear of icons, hide zero bars and clarify response onset and remaining counts.
+
 ## [0.1.0] - 2026-08-29
 
 ### Added

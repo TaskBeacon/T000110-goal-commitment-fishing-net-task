@@ -73,9 +73,18 @@ def run(options: TaskRunOptions) -> None:
             if options.mode in ("qa", "sim")
             else initialize_triggers(cfg)
         )
+        controller = FishingNetController.from_dict(cfg.get("controller_config", {}))
+        if options.mode == "human" and controller.schedule_mode != "stochastic":
+            raise ValueError("Human sessions require a stochastic schedule")
+        settings.schedule_seed = controller.seed
+        provenance = {
+            "subject_id": subject_data["subject_id"],
+            "run_mode": options.mode,
+            "synthetic_fixture": options.mode != "human",
+            "schedule_seed": controller.seed,
+        }
         win, kb = initialize_exp(settings)
         stim_bank = StimBank(win, cfg["stim_config"]).preload_all()
-        controller = FishingNetController.from_dict(cfg.get("controller_config", {}))
         settings.save_to_json()
 
         trigger_runtime.send(settings.triggers.get("exp_onset"))
@@ -114,7 +123,7 @@ def run(options: TaskRunOptions) -> None:
             rows = trial_block.get_all_data()
             if len(rows) != 1:
                 raise RuntimeError(f"Expected one row for session trial {session_trial}, got {len(rows)}")
-            row = dict(rows[0])
+            row = {**rows[0], **provenance}
             row["condition"] = "decision_trial"
             row["trial_index"] = session_trial
             all_rows.append(row)
@@ -122,7 +131,7 @@ def run(options: TaskRunOptions) -> None:
         result_path = Path(settings.res_file)
         result_path.parent.mkdir(parents=True, exist_ok=True)
         pd.DataFrame(all_rows).to_csv(result_path, index=False)
-        summary = summarize_trials(all_rows)
+        summary = {**provenance, **summarize_trials(all_rows)}
         result_path.with_name(f"{result_path.stem}_fishing_net_summary.json").write_text(
             json.dumps(summary, indent=2, ensure_ascii=False),
             encoding="utf-8",

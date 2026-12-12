@@ -18,7 +18,7 @@ task:
   language: Chinese
   voice_name: zh-CN-YunyangNeural
   voice_enabled: false
-  seed_mode: same_within_sub
+  seed_mode: same_across_sub
   overall_seed: 110110
   total_blocks: 1
   total_trials: 100
@@ -31,7 +31,7 @@ task:
   cognitive_domain: [goal_commitment, decision_making, cognitive_flexibility]
   variant: baseline
   option_row_y: [150, 20, -110]
-  creature_x: -205
+  creature_x: -510
   offer_zero_x: -90
   offer_pixels_per_unit: 24
   offer_max_width: 360
@@ -45,17 +45,17 @@ timing: {offer_preview_s: 2.0, choice_window_s: 30.0, net_update_s: 2.4}
 
 stimuli:
   ocean_panel: {type: rect, width: 1180, height: 650, pos: [0, 0], fillColor: black, lineColor: "#D6A23A", lineWidth: 5}
-  instruction_text: {type: text, font: SimHei, text: "你的目标是在固定试次数内装满尽可能多的渔网。\n\n每轮会出现螃蟹、章鱼和鱼三种报价；绿色条会增加渔网内容，红色条会减少内容，但不会低于零。\n\n一个渔网一次只能装一种海产。继续选择当前海产会保留进度；改选另一种海产会先放弃已有进度，再加入新报价。\n\n按 1、2、3 选择屏幕上方、中间、下方的海产。每装满一张网得 1 分。\n\n按空格键开始。", color: white, height: 26, wrapWidth: 1040, pos: [0, 0]}
-  goal_intro_text: {type: text, font: SimHei, text: "新的渔网已经准备好。\n下方灰条表示这张网需要装满的容量。\n\n按空格键查看报价。", color: white, height: 30, wrapWidth: 900, pos: [0, 80]}
-  status_text: {type: text, font: SimHei, text: "已装满渔网  {points}\n剩余试次  {remaining}/{total}", color: white, height: 22, alignText: right, pos: [470, 278]}
+  instruction_text: {type: text, font: SimHei, text: "你的目标是在固定试次数内装满尽可能多的渔网。\n\n每轮会出现螃蟹、章鱼和鱼三种报价；绿色条会增加渔网内容，红色条会减少内容，但不会低于零。\n\n一个渔网一次只能装一种海产。继续选择当前海产会保留进度；改选另一种海产会先放弃已有进度，再加入新报价。\n\n出现问号后按 1、2、3 选择上、中、下方的海产。每装满一张网得 1 分。\n\n按空格键开始。", color: white, height: 26, wrapWidth: 1040, pos: [0, 0]}
+  goal_intro_text: {type: text, font: SimHei, text: "新的渔网已经准备好。\n下方灰条装满后即可得分。\n\n按空格键查看报价。", color: white, height: 30, wrapWidth: 900, pos: [0, 80]}
+  status_text: {type: text, font: SimHei, text: "已装满渔网  {points}\n含本轮剩余  {remaining}/{total}", color: white, height: 22, alignText: right, pos: [470, 278]}
   choice_prompt: {type: text, font: SimHei, text: "?", color: white, height: 74, pos: [440, 20]}
   net_label: {type: text, font: SimHei, text: 当前渔网, color: white, height: 22, pos: [95, -215]}
   net_empty_text: {type: text, font: SimHei, text: 尚未选择, color: "#CBD5E1", height: 18, pos: [-330, -270]}
   complete_text: {type: text, font: SimHei, text: "渔网已装满！  +1\n累计 {points} 分", color: "#FDE68A", height: 24, wrapWidth: 280, pos: [470, -215]}
   good_bye_text: {type: text, font: SimHei, text: "任务完成。\n\n你在 {trials} 个试次中装满了 {points} 张渔网。\n\n感谢参与，按空格键退出。", color: white, height: 32, wrapWidth: 920, pos: [0, 0]}
-  crab_icon: {type: image, image: assets/crab.png, size: [64, 64], pos: [-205, 150], interpolate: true}
-  octopus_icon: {type: image, image: assets/octopus.png, size: [64, 64], pos: [-205, 20], interpolate: true}
-  fish_icon: {type: image, image: assets/fish.png, size: [64, 64], pos: [-205, -110], interpolate: true}
+  crab_icon: {type: image, image: assets/crab.png, size: [64, 64], pos: [-510, 150], interpolate: true}
+  octopus_icon: {type: image, image: assets/octopus.png, size: [64, 64], pos: [-510, 20], interpolate: true}
+  fish_icon: {type: image, image: assets/fish.png, size: [64, 64], pos: [-510, -110], interpolate: true}
   offer_track: {type: rect, width: 360, height: 42, pos: [90, 0], fillColor: "#E5E7EB", lineColor: "#9CA3AF", lineWidth: 2}
   offer_positive_bar: {type: rect, width: 120, height: 32, pos: [-30, 0], fillColor: "#16C75D", lineColor: "#16C75D", lineWidth: 1}
   offer_negative_bar: {type: rect, width: 120, height: 32, pos: [-150, 0], fillColor: "#EF4444", lineColor: "#EF4444", lineWidth: 1}

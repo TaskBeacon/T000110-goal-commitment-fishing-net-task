@@ -7,7 +7,7 @@
 | URL / Repository | https://github.com/TaskBeacon/T000110-goal-commitment-fishing-net-task |
 | Short Description | Sequential persistence-versus-abandonment decisions while accumulating one of three dynamically changing resources |
 | Created By | TaskBeacon |
-| Date Updated | 2026-08-29 |
+| Date Updated | 2026-12-13 |
 | PsyFlow Version | 0.1.0 |
 | PsychoPy Version | 2025.1.1 |
 | Modality | Behavior |
@@ -51,7 +51,7 @@ Participants try to fill as many fishing nets as possible within a fixed trial b
 | Offer drift | Independent Gaussian random walks with variance 0.8. |
 | Offer jumps | Per good and trial: 0.1 probability upward and 0.1 downward, with a 3-9 point anchor shift. |
 | State update | Persistence adds to the existing net; abandonment discards old contents before applying the new offer; negative accumulation is floored at zero. |
-| Reproducibility | Human and validation schedules are controlled by explicit seeds; QA/sim use a mechanism-complete six-trial schedule. |
+| Reproducibility | Human and validation schedules are controlled by explicit seeds; QA/sim use a six-trial validation schedule. |
 
 ### Other Logic
 
@@ -129,3 +129,11 @@ Participants completed a computerized incremental goal-pursuit task adapted from
 Net sizes were uniformly sampled from 12 to 72. Initial offers were independently sampled from a normal distribution with mean 6 and variance 1, then evolved through independent Gaussian random walks with variance 0.8. Each good also had a 0.1 probability of an upward jump and a 0.1 probability of a downward jump per trial; jump magnitudes ranged from 3 to 9 points and established a new local walk anchor. Good-to-position mappings were randomized every trial. The session stopped after its fixed trial budget. The main outcomes were completed nets, persistence and abandonment decisions, abandoned quantity, and goal progress at abandonment.
 
 Primary protocol: Holton, E., Grohn, J., Ward, H., et al. (2024). Goal commitment is supported by vmPFC through selective attention. *Nature Human Behaviour, 8*, 1351-1365. https://doi.org/10.1038/s41562-024-01844-5
+
+## Session provenance and replay
+
+Each decision records `subject_id`, `run_mode`, `synthetic_fixture` and `schedule_seed`. For research analyses select `run_mode=human` and `synthetic_fixture=false`. The formal session has 100 decisions. Seed 110110 controls the offer process across participants. Replaying a session also requires the ordered responses, including timeouts, because net completion changes future draws.
+
+The remaining count includes the current trial. Bars use 24 px per unit, limited to 360 px with a 2 px minimum for nonzero offers. Zero has no colored bar. Use the original quantities in `offers` for analysis.
+
+QA, scripted simulation and sampler simulation each use six fixed offer sets with synthetic rows. A repeated top choice forfeits 10 units on trial 3, completes the net on trial 5 and opens a new one on trial 6. The summary JSON includes provenance and persistence and abandonment rates among revisits. Both rates are null when no revisit occurred. Initial choices and timeouts are excluded.

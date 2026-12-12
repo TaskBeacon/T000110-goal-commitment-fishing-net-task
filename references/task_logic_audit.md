@@ -40,7 +40,7 @@ The source used 300 decision-only MRI trials and 100 post-scan trials. This beha
 
 - Canvas: 1280 x 720 px, black underwater panel with a restrained gold border.
 - Top-right status: completed nets above remaining trials, matching Extended Data Fig. 1a.
-- Offer rows: three vertically separated rows at y = 155, 25, and -105 px. Each row contains one sea-creature icon and a horizontal offer track with a shared zero point. Positive bars extend right in green; negative bars extend left in red.
+- Offer rows: three vertically separated rows at y = 150, 20, and -110 px. Each row contains one sea-creature icon and a horizontal offer track with a shared zero point. Positive bars extend right in green; negative bars extend left in red.
 - The three goods are randomly reassigned to the three row positions every trial to prevent motor perseveration.
 - Net display: a separate horizontal bar near the bottom. A blue fill shows accumulated quantity relative to net size; the current goal icon appears to its left. Empty space remains light grey.
 - Choice prompt: a large question mark appears only after the 2 s offer-preview period.
@@ -72,3 +72,8 @@ The source used 300 decision-only MRI trials and 100 post-scan trials. This beha
 - `inferred`: the source screened pre-generated schedules with a stochastic tree-search model. This implementation preserves the cited net-size and offer-generating distributions and rejects only clearly trivial initial combinations using a documented 4-14-step initial-offer feasibility bound; it does not claim to reproduce the unpublished exact schedule bank.
 - `inferred`: pixel dimensions, shared zero point, and bar scale are reconstructed from Fig. 1 and Extended Data Fig. 1 for a 1280 x 720 display.
 
+## Validation notes
+
+- Both implementations use a common controller seed. Future nets depend on prior decisions. The initial feasibility filter raises after 500 failed draws.
+- The 64 px icons are centered at x = -510, clear of the leftmost bar edge at -450. Positive and negative magnitudes saturate at 360 px and zero is unfilled.
+- Native goal intro uses a runtime marker immediately before the Space wait. PsyFlow `wait_and_continue` has no onset-trigger argument. This marker is not synchronized to a physical screen flip.
